@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredients Library - Auraeth Skincare</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Reem Kufi', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #fcebb3, #88c5f7); }
+    .ingredient-card:hover { transform: translateY(-6px); transition: 0.3s ease; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Hero -->
+  <header class="gradient-bg text-center text-white py-16">
+    <h1 class="text-5xl font-bold mb-3">Ingredients Library</h1>
+    <p class="text-lg max-w-2xl mx-auto">Transparency is our promise. Explore the science behind every ingredient in our skincare.</p>
+  </header>
+
+  <!-- Search + Filters -->
+  <section class="py-8 px-6 max-w-5xl mx-auto text-center">
+    <input type="text" placeholder="Search ingredients..." class="w-full md:w-2/3 px-4 py-3 border rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 mb-6">
+    
+    <div class="flex flex-wrap justify-center gap-3">
+      <button class="px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200">Hydration</button>
+      <button class="px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200">Soothing</button>
+      <button class="px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200">Repair</button>
+      <button class="px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200">Protection</button>
+    </div>
+  </section>
+
+  <!-- Ingredients Grid -->
+  <section class="py-12 px-6 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+
+    <!-- Ingredient Card 1 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Niacinamide</h3>
+      <p class="text-gray-600 mb-4">Strengthens the skin barrier, reduces redness, and boosts natural glow.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+    <!-- Ingredient Card 2 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Hyaluronic Acid</h3>
+      <p class="text-gray-600 mb-4">Deep hydration and plumping effect for smoother, healthier skin.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+    <!-- Ingredient Card 3 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Centella Asiatica</h3>
+      <p class="text-gray-600 mb-4">Soothes irritation, promotes healing, and calms sensitive skin.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+    <!-- Ingredient Card 4 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Vitamin C</h3>
+      <p class="text-gray-600 mb-4">Brightens skin, reduces pigmentation, and protects against free radicals.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+    <!-- Ingredient Card 5 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Ceramides</h3>
+      <p class="text-gray-600 mb-4">Rebuilds and protects the skin barrier for long-lasting comfort.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+    <!-- Ingredient Card 6 -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden ingredient-card p-6 text-center">
+      <h3 class="text-2xl font-semibold mb-2">Zinc Oxide</h3>
+      <p class="text-gray-600 mb-4">Mineral UV filter providing safe, broad-spectrum sun protection.</p>
+      <a href="#" class="text-blue-600 hover:underline">Learn More →</a>
+    </div>
+
+  </section>
+
+  <!-- Footer CTA -->
+  <footer class="gradient-bg text-center text-white py-12">
+    <h2 class="text-2xl font-semibold mb-4">Every ingredient has a story.</h2>
+    <a href="routine.html" class="bg-white text-blue-600 px-6 py-3 rounded-full hover:bg-gray-100">Build Your Routine</a>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Reem Kufi', sans-serif;
+    }
+    .animated-gradient {
+      background: linear-gradient(-45deg, #4281AA, #92B4A7, #D6CFC7, #E7E8D1);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(66, 129, 170, 0.3);
+    }
+    .product-card {
+      transition: all 0.4s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center px-8 py-4 shadow-md bg-white sticky top-0 z-50">
+    <img src="aureath-logo.png" alt="Auraeth Logo" class="h-10">
+    <nav class="hidden md:flex space-x-6 text-gray-700">
+      <a href="index.html" class="hover:text-[#4281AA]">Home</a>
+      <a href="products.html" class="text-[#4281AA] font-semibold">Products</a>
+      <a href="routine.html" class="hover:text-[#4281AA]">Routine Builder</a>
+      <a href="journal.html" class="hover:text-[#4281AA]">Journal</a>
+      <a href="about.html" class="hover:text-[#4281AA]">About</a>
+      <a href="contact.html" class="hover:text-[#4281AA]">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Strip -->
+  <section class="animated-gradient h-48 flex items-center justify-center text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">Our Skincare Collection</h1>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="max-w-6xl mx-auto py-16 px-6 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+    
+    <!-- Product 1 -->
+    <div class="product-card bg-white rounded-2xl overflow-hidden p-6 text-center">
+      <img src="moisturizer.png" alt="Moisturizer" class="mx-auto w-40 h-40 object-contain">
+      <h2 class="mt-4 text-xl font-semibold text-gray-900">Hydrating Moisturizer</h2>
+      <p class="text-gray-600 text-sm mt-2">Lightweight hydration, perfect for daily use.</p>
+      <button class="mt-4 px-5 py-2 bg-[#4281AA] text-white rounded-xl hover:bg-[#326184]">View Details</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card bg-white rounded-2xl overflow-hidden p-6 text-center">
+      <img src="hydrating cleanser.png" alt="Cleanser" class="mx-auto w-40 h-40 object-contain">
+      <h2 class="mt-4 text-xl font-semibold text-gray-900">Gentle Cleanser</h2>
+      <p class="text-gray-600 text-sm mt-2">Cleans without stripping natural oils.</p>
+      <button class="mt-4 px-5 py-2 bg-[#4281AA] text-white rounded-xl hover:bg-[#326184]">View Details</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card bg-white rounded-2xl overflow-hidden p-6 text-center">
+      <img src="serum.png" alt="Serum" class="mx-auto w-40 h-40 object-contain">
+      <h2 class="mt-4 text-xl font-semibold text-gray-900">Brightening Serum</h2>
+      <p class="text-gray-600 text-sm mt-2">Infused with Vitamin C for glowing skin.</p>
+      <button class="mt-4 px-5 py-2 bg-[#4281AA] text-white rounded-xl hover:bg-[#326184]">View Details</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card bg-white rounded-2xl overflow-hidden p-6 text-center">
+      <img src="sunscreen.png" alt="Sunscreen" class="mx-auto w-40 h-40 object-contain">
+      <h2 class="mt-4 text-xl font-semibold text-gray-900">Mineral Sunscreen</h2>
+      <p class="text-gray-600 text-sm mt-2">Broad spectrum SPF with a matte finish.</p>
+      <button class="mt-4 px-5 py-2 bg-[#4281AA] text-white rounded-xl hover:bg-[#326184]">View Details</button>
+    </div>
+    
+  </section>
+
+  <!-- CTA Strip -->
+  <section class="animated-gradient text-center py-16 text-white">
+    <h2 class="text-3xl font-bold">Not sure what suits your skin?</h2>
+    <p class="mt-3 text-lg">Try our personalized Routine Builder to find your perfect match.</p>
+    <a href="routine.html" class="mt-6 inline-block px-6 py-3 bg-white text-[#4281AA] font-semibold rounded-xl hover:bg-gray-200">Build My Routine</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#4281AA] text-white text-center py-6 mt-12">
+    <p>&copy; 2025 Auraeth. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

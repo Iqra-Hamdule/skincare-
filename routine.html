@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routine Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Reem Kufi', sans-serif; }
+
+    /* Gradient background animation */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background: linear-gradient(270deg, #4281AA, #FFEDA3, #F6F4F1);
+      background-size: 600% 600%;
+      animation: gradientShift 20s ease infinite;
+    }
+
+    /* Bubble floating effect */
+    @keyframes floaty {
+      0%   { transform: translateY(0px); opacity: 0.9; }
+      50%  { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(0px); opacity: 0.9; }
+    }
+    .floating {
+      animation: floaty 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#F6F4F1] text-gray-800">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-8 py-4 bg-[#F6F4F1] shadow-sm">
+    <img src="aureath-logo.png" alt="Auraeth Logo" class="h-12 w-auto object-contain">
+    <nav class="space-x-6 font-medium">
+      <a href="index.html" class="hover:text-[#4281AA]">Home</a>
+      <a href="products.html" class="hover:text-[#4281AA]">Products</a>
+      <a href="routine.html" class="text-[#4281AA] font-semibold">Routine Builder</a>
+      <a href="journal.html" class="hover:text-[#4281AA]">Journal</a>
+      <a href="about.html" class="hover:text-[#4281AA]">About</a>
+      <a href="contact.html" class="hover:text-[#4281AA]">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="animated-gradient relative h-[50vh] flex flex-col justify-center items-center text-center text-white overflow-hidden">
+    <h1 class="text-4xl md:text-6xl font-bold drop-shadow-lg">Build Your Calm Routine</h1>
+    <p class="mt-4 text-lg md:text-xl max-w-xl">Answer a few gentle prompts, and we’ll craft a dermatologist-inspired routine just for you.</p>
+  </section>
+
+  <!-- Routine Builder Form -->
+  <section class="py-16 container mx-auto px-6">
+    <div class="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
+      <form id="routineForm" class="space-y-6">
+
+        <!-- Step 1 -->
+        <div>
+          <label class="block text-lg font-semibold mb-2">1. What’s your skin type?</label>
+          <select id="skinType" class="w-full p-3 border rounded-lg">
+            <option value="">-- Select --</option>
+            <option value="dry">Dry</option>
+            <option value="oily">Oily</option>
+            <option value="sensitive">Sensitive</option>
+            <option value="combination">Combination</option>
+          </select>
+        </div>
+
+        <!-- Step 2 -->
+        <div>
+          <label class="block text-lg font-semibold mb-2">2. What’s your main concern?</label>
+          <select id="concern" class="w-full p-3 border rounded-lg">
+            <option value="">-- Select --</option>
+            <option value="redness">Redness</option>
+            <option value="acne">Acne</option>
+            <option value="pigmentation">Pigmentation</option>
+            <option value="dryness">Dryness</option>
+          </select>
+        </div>
+
+        <!-- Step 3 -->
+        <div>
+          <label class="block text-lg font-semibold mb-2">3. Preferred texture?</label>
+          <select id="texture" class="w-full p-3 border rounded-lg">
+            <option value="">-- Select --</option>
+            <option value="gel">Gel</option>
+            <option value="cream">Cream</option>
+            <option value="lightweight">Lightweight</option>
+            <option value="rich">Rich</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="mt-4 px-6 py-3 bg-[#4281AA] text-white rounded-2xl hover:bg-[#326184] transition">
+          See My Routine →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Result Section -->
+  <section id="results" class="hidden py-16 bg-[#FFEDA3]">
+    <h2 class="text-3xl font-bold text-center mb-8">Your Recommended Routine ✨</h2>
+    <div id="productSuggestions" class="grid md:grid-cols-3 gap-8 container mx-auto px-6 text-center"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-[#F6F4F1] text-center">
+    <p class="text-gray-500 text-sm">© 2025 Auraeth Skincare. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const routineForm = document.getElementById("routineForm");
+    const resultsSection = document.getElementById("results");
+    const productSuggestions = document.getElementById("productSuggestions");
+
+    const products = {
+      cleanser: { name: "Gentle Cleanser", img: "hydrating cleanser.png", desc: "Cleans | Refreshes | Balances" },
+      moisturizer: { name: "Calming Moisturizer", img: "moisturizer.png", desc: "Hydrates | Soothes | Protects" },
+      serum: { name: "Brightening Serum", img: "serum.png", desc: "Evens Tone | Restores Glow" },
+      sunscreen: { name: "Daily Sunscreen", img: "sunscreen.png", desc: "Shields | Defends | Calms" }
+    };
+
+    routineForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const skinType = document.getElementById("skinType").value;
+      const concern = document.getElementById("concern").value;
+      const texture = document.getElementById("texture").value;
+
+      let routine = [];
+
+      // Hardcoded mappings
+      if (skinType === "dry" && concern === "redness" && texture === "cream") {
+        routine = [products.moisturizer, products.serum];
+      } else if (skinType === "oily" && concern === "acne" && texture === "gel") {
+        routine = [products.cleanser, products.serum, products.sunscreen];
+      } else if (skinType === "sensitive" && concern === "pigmentation" && texture === "lightweight") {
+        routine = [products.serum, products.sunscreen];
+      } else if (skinType === "combination" && concern === "dryness" && texture === "cream") {
+        routine = [products.cleanser, products.moisturizer, products.sunscreen];
+      } else {
+        routine = [products.cleanser, products.moisturizer]; // Default fallback
+      }
+
+      // Show results
+      productSuggestions.innerHTML = "";
+      routine.forEach(p => {
+        productSuggestions.innerHTML += `
+          <div class="bg-white p-6 rounded-xl shadow">
+            <img src="${p.img}" alt="${p.name}" class="h-40 mx-auto object-contain mb-4">
+            <h3 class="text-xl font-semibold">${p.name}</h3>
+            <p class="text-gray-600 mt-2">${p.desc}</p>
+          </div>
+        `;
+      });
+
+      resultsSection.classList.remove("hidden");
+      resultsSection.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

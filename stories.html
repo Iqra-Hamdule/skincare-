@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Auraeth Stories</title>
+
+  <!-- Tailwind (for dev; replace with your build if needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Reem Kufi -->
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Reem Kufi', sans-serif; }
+    /* Keep navbar identical to other pages */
+    .nav-link { color: #374151; text-decoration: none; padding: 0.25rem 0.5rem; }
+    .nav-link:hover { color: #2b6cb0; }
+
+    /* Active page look (matches your site pattern) */
+    .nav-active { color: #2b6cb0; font-weight: 700; }
+
+    /* Card hover */
+    .story-card { transition: transform .28s ease, box-shadow .28s ease; }
+    .story-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(66,129,170,0.12); }
+    .story-card img {
+  width: 100%;
+  height: auto;         
+  object-fit: contain;   
+}
+
+
+    /* Modal */
+    .modal-backdrop { background: rgba(0,0,0,0.45); position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 50; }
+    .modal { width: 90%; max-width: 720px; background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+    /* small responsive adjustments for images in cards */
+    .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+  </style>
+</head>
+<body class="bg-[#F6F4F1] text-gray-800">
+
+  <!-- NAVBAR (same as other pages) -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="aureath-logo.png" alt="Auraeth" class="h-10 object-contain">
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="routine.html" class="nav-link">Routine Builder</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <!-- If you want the nav to mark this page active, add nav-active to Journal or a separate link -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-r from-[#FFEDA3] via-[#F6F4F1] to-[#4281AA] text-white py-20">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold">Auraeth Stories</h1>
+      <p class="mt-4 text-lg md:text-xl text-white/95 max-w-2xl mx-auto">
+        Real people, real gentle results. Read short journeys from customers who made Auraeth part of their calm skincare routine.
+      </p>
+
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="journal.html" class="bg-white text-[#4281AA] px-5 py-2 rounded-full font-semibold hover:bg-gray-100">Back to Journal</a>
+        <a href="#" id="submitStoryBtn" class="bg-[#4281AA] text-white px-5 py-2 rounded-full font-semibold hover:bg-[#326184]">Share Your Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES GRID -->
+  <main class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Story Card 1 -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story 1.jpg" alt="Priya before after">
+        <h3 class="text-xl font-semibold">Calmed Redness After 6 Weeks</h3>
+        <p class="mt-2 text-gray-600 text-sm">“I used to wake up with red patches. The moisturizer felt like a reset button.” — Priya, 28</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">2 months ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="Calmed Redness After 6 Weeks" data-author="Priya, 28" data-date="2 months ago" data-image="story-1.jpg" data-content="I switched to Auraeth after years of trying creams. The calming moisturizer reduced my redness and flakiness. The texture is velvety, absorbs fast and didn’t irritate my sensitive skin. I used it consistently for 6 weeks and the improvement was clear.">Read story →</button>
+        </div>
+      </article>
+
+      <!-- Story Card 2 -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story-2.jpg" alt="Zara after">
+        <h3 class="text-xl font-semibold">Finally, a Sunscreen I Love</h3>
+        <p class="mt-2 text-gray-600 text-sm">“The sunscreen sits light and doesn’t pill under makeup.” — Noya, 35</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">3 months ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="Finally, a Sunscreen I Love" data-author="Aman, 35" data-date="3 months ago" data-image="story-2.jpg" data-content="I’ve tried a lot of mineral sunscreens, most left a white cast or pilled with moisturizer. This sunscreen is lightweight, no white cast and plays nicely with my makeup. It has become my daily essential.">Read story →</button>
+        </div>
+      </article>
+
+      <!-- Story Card 3 -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story-3.jpg" alt="Nisha glow">
+        <h3 class="text-xl font-semibold">Glow & Hydration Without Grease</h3>
+        <p class="mt-2 text-gray-600 text-sm">“My skin looks hydrated and balanced.” — Nisha, 31</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">1 month ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="Glow & Hydration Without Grease" data-author="Nisha, 31" data-date="1 month ago" data-image="story-3.jpg" data-content="I expected heavy creams to hydrate—this routine is lightweight yet nourishing. My skin looks plumper and less irritated. I especially love the serum for evening tone.">Read story →</button>
+        </div>
+      </article>
+
+      <!-- Story Card 4 -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story 4.jpg" alt="Riti calm skin">
+        <h3 class="text-xl font-semibold">Acne Reduced, Confidence Restored</h3>
+        <p class="mt-2 text-gray-600 text-sm">“My breakouts reduced and my doctor approved the routine.” — Riti, 24</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">4 months ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="Acne Reduced, Confidence Restored" data-author="Ravi, 24" data-date="4 months ago" data-image="story-4.jpg" data-content="After consistent use with the cleanser and serum, my flare-ups are smaller and heal quicker. I feel more confident stepping out without heavy makeup.">Read story →</button>
+        </div>
+      </article>
+
+      <!-- Story Card 5 -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story-5.jpg" alt="Sara before after">
+        <h3 class="text-xl font-semibold">No More Tight, Dry Skin</h3>
+        <p class="mt-2 text-gray-600 text-sm">“Hydration without stickiness.” — Sara, 29</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">6 weeks ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="No More Tight, Dry Skin" data-author="Sara, 29" data-date="6 weeks ago" data-image="story-5.jpg" data-content="The moisturizer has become a daily comfort. It absorbs and keeps my skin soft through the day. My skin no longer feels tight after cleansing.">Read story →</button>
+        </div>
+      </article>
+
+      <!-- Story Card 6 (example) -->
+      <article class="bg-white rounded-2xl p-6 story-card">
+        <img class="card-img mb-4" src="story-6.jpg" alt="User story">
+        <h3 class="text-xl font-semibold">Gentle Enough for Sensitive Skin</h3>
+        <p class="mt-2 text-gray-600 text-sm">“No redness, just calm.” — Leena, 40</p>
+        <div class="mt-4 flex justify-between items-center">
+          <small class="text-sm text-gray-500">2 weeks ago</small>
+          <button class="text-[#4281AA] font-semibold read-story" data-title="Gentle Enough for Sensitive Skin" data-author="Leena, 40" data-date="2 weeks ago" data-image="story-6.jpg" data-content="I was skeptical but the formulas are incredibly gentle. The moisturizer and serum together made a noticeable difference.">Read story →</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- FOOTER CTA -->
+  <footer class="bg-white border-t mt-8">
+    <div class="max-w-6xl mx-auto px-6 py-8 text-center">
+      <p class="text-gray-600">Want to share your own Auraeth journey? <a href="#" id="submitStoryFooter" class="text-[#4281AA] font-semibold">Submit your story</a></p>
+    </div>
+  </footer>
+
+  <!-- STORY MODAL (hidden until open) -->
+  <div id="storyModal" class="hidden">
+    <div class="modal-backdrop" id="modalBackdrop" style="display:none;">
+      <div class="modal">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 id="modalTitle" class="text-2xl font-semibold"></h3>
+            <p id="modalAuthor" class="text-sm text-gray-500 mt-1"></p>
+          </div>
+          <button id="modalClose" aria-label="Close" class="text-gray-500 hover:text-gray-800">&times;</button>
+        </div>
+        <img id="modalImage" class="w-full h-48 object-cover rounded-md mt-4" src="" alt="">
+        <p id="modalContent" class="mt-4 text-gray-700 leading-relaxed"></p>
+        <div class="mt-6 flex justify-end">
+          <button id="modalCloseBtn" class="px-4 py-2 rounded-lg bg-[#4281AA] text-white">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT: modal logic -->
+  <script>
+    // open modal when Read story clicked
+    const readButtons = document.querySelectorAll('.read-story');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalAuthor = document.getElementById('modalAuthor');
+    const modalImage = document.getElementById('modalImage');
+    const modalContent = document.getElementById('modalContent');
+    const modalClose = document.getElementById('modalClose');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function openModal(data) {
+      modalTitle.textContent = data.title;
+      modalAuthor.textContent = data.author + ' · ' + data.date;
+      modalImage.src = data.image;
+      modalContent.textContent = data.content;
+      modalBackdrop.style.display = 'flex';
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    }
+
+    function closeModal() {
+      modalBackdrop.style.display = 'none';
+      document.body.style.overflow = ''; 
+    }
+
+    readButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = {
+          title: btn.dataset.title,
+          author: btn.dataset.author,
+          date: btn.dataset.date,
+          image: btn.dataset.image,
+          content: btn.dataset.content
+        };
+        openModal(data);
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Submit story placeholder
+    document.getElementById('submitStoryBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Thanks — story submission will be implemented (placeholder).');
+    });
+    document.getElementById('submitStoryFooter').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Thanks — story submission will be implemented (placeholder).');
+    });
+  </script>
+</body>
+</html>
